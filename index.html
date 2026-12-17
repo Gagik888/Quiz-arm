@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Հայ գրականության Ոսկեդար — Ստուգողական վիկտորինա</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Classical Armenian Serif & Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Serif+Armenian:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F7F3EB',
+            cream: '#FDFBF7',
+            pomegranate: '#6E2C36',
+            'pomegranate-dark': '#521E26',
+            bronze: '#A8844A',
+            'bronze-light': '#D4C29E',
+            ink: '#2B2320',
+            taupe: '#6B5E55',
+            sage: '#3F6347',
+            'sage-bg': '#EFF5F0',
+            'err-bg': '#FAF0F1',
+          },
+          fontFamily: {
+            serifArm: ['"Noto Serif Armenian"', 'Georgia', 'serif'],
+            sansArm: ['"Noto Sans Armenian"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F3EB;
+      color: #2B2320;
+      font-family: 'Noto Sans Armenian', system-ui, sans-serif;
+      /* Subtle antique parchment grain texture via CSS radial gradients */
+      background-image:
+        radial-gradient(rgba(168, 132, 74, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(110, 44, 54, 0.03) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Classic double-line book-page frame */
+    .manuscript-frame {
+      background-color: #FDFBF7;
+      border: 1px solid #C9B796;
+      box-shadow:
+        0 0 0 5px #FDFBF7,
+        0 0 0 6px #A8844A,
+        0 18px 40px -12px rgba(43, 35, 32, 0.14);
+    }
+
+    /* Smooth page-turn style fade */
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .page-reveal {
+      animation: pageReveal 0.35s ease-out forwards;
+    }
+
+    /* Decorative Armenian diamond divider */
+    .ornament-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #A8844A;
+    }
+    .ornament-line::before,
+    .ornament-line::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      max-width: 110px;
+      background: linear-gradient(90deg, transparent, #A8844A, transparent);
+    }
+
+    /* Custom scrollbar for review & table */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F3EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9B796;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A8844A;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-pomegranate selection:text-cream">
+
+  <!-- Main Centered Manuscript Container -->
+  <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-grow flex flex-col justify-center">
+
+    <!-- ==================== 1. WELCOME SCREEN ==================== -->
+    <section id="welcome-screen" class="manuscript-frame rounded-xl p-6 sm:p-12 text-center page-reveal">
+      <div class="mb-3">
+        <span class="inline-block text-xs uppercase tracking-[0.25em] text-bronze font-semibold">
+          Ե դարի մատենագրություն
+        </span>
+      </div>
+
+      <h1 class="font-serifArm text-3xl sm:text-5xl font-bold text-pomegranate leading-tight mb-4">
+        Հայ գրականության Ոսկեդար
+      </h1>
+
+      <div class="ornament-line my-5">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0L10.2 5.8L16 8L10.2 10.2L8 16L5.8 10.2L0 8L5.8 5.8L8 0Z" />
+        </svg>
+      </div>
+
+      <p class="font-serifArm text-lg sm:text-xl text-ink mb-2">
+        Ստուգողական վիկտորինա
+      </p>
+      <p class="text-sm sm:text-base text-taupe max-w-xl mx-auto mb-8 leading-relaxed">
+        Վիկտորինան բաղկացած է 20 հարցից՝ նվիրված հայոց գրերի գյուտին, Ոսկեդարի պատմիչներին և հոգևոր մշակույթին։
+      </p>
+
+      <form id="start-form" class="max-w-md mx-auto space-y-5 text-left">
+        <div>
+          <label for="student-name" class="block text-sm font-semibold text-ink mb-2 font-serifArm">
+            Անուն Ազգանուն
+          </label>
+          <input
+            type="text"
+            id="student-name"
+            name="studentName"
+            placeholder="Օրինակ՝ Արամ Պետրոսյան"
+            required
+            autocomplete="name"
+            class="w-full px-4 py-3 rounded-lg bg-parchment border border-bronze-light text-ink placeholder-taupe/60 focus:outline-none focus:border-pomegranate focus:ring-1 focus:ring-pomegranate transition"
+          />
+          <p id="name-error" class="text-xs text-pomegranate mt-1.5 hidden">
+            Խնդրում ենք մուտքագրել Ձեր անունն ու ազգանունը։
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-6 rounded-lg bg-pomegranate hover:bg-pomegranate-dark text-cream font-serifArm font-semibold text-base sm:text-lg tracking-wide shadow-md transition active:scale-[0.99]"
+        >
+          Սկսել վիկտորինան
+        </button>
+      </form>
+
+      <div class="mt-8 pt-6 border-t border-bronze-light/50 flex flex-wrap justify-center gap-6 text-xs sm:text-sm text-taupe">
+        <span>20 հարց</span>
+        <span class="text-bronze">•</span>
+        <span>10-բալանոց գնահատում</span>
+        <span class="text-bronze">•</span>
+        <span>Առանց ժամանակաչափի</span>
+      </div>
+    </section>
+
+    <!-- ==================== 2. QUIZ SCREEN ==================== -->
+    <section id="quiz-screen" class="hidden manuscript-frame rounded-xl p-6 sm:p-10 page-reveal">
+      <!-- Top Progress Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="font-serifArm text-sm sm:text-base font-semibold text-pomegranate" id="question-counter">
+          Հարց 1 / 20
+        </div>
+        <div class="text-xs sm:text-sm text-taupe truncate max-w-[200px] sm:max-w-xs" id="quiz-student-display"></div>
+      </div>
+
+      <!-- Thin Progress Bar -->
+      <div class="w-full h-1.5 bg-parchment rounded-full overflow-hidden mb-8 border border-bronze-light/40">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-pomegranate to-bronze transition-all duration-500 ease-out" style="width: 5%;"></div>
+      </div>
+
+      <!-- Question Text -->
+      <div id="question-container" class="page-reveal">
+        <h2 id="question-text" class="font-serifArm text-xl sm:text-2xl font-semibold text-ink leading-snug mb-7"></h2>
+
+        <!-- 4 Option Cards (Ա, Բ, Գ, Դ) -->
+        <div id="options-list" class="space-y-3.5"></div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="mt-8 pt-6 border-t border-bronze-light/50 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
+        <button
+          type="button"
+          id="prev-btn"
+          class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-bronze-light text-taupe hover:text-ink hover:border-bronze text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          Նախորդ հարցը
+        </button>
+
+        <button
+          type="button"
+          id="next-btn"
+          disabled
+          class="w-full sm:w-auto px-7 py-3 rounded-lg bg-pomegranate hover:bg-pomegranate-dark disabled:bg-bronze-light/60 disabled:text-taupe/70 disabled:cursor-not-allowed text-cream font-serifArm font-semibold text-sm sm:text-base transition shadow-sm"
+        >
+          Հաջորդ հարցը
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULT SCREEN ==================== -->
+    <section id="result-screen" class="hidden manuscript-frame rounded-xl p-6 sm:p-10 page-reveal">
+      <div class="text-center">
+        <span class="inline-block text-xs uppercase tracking-[0.22em] text-bronze font-semibold mb-2">
+          Արդյունքների ամփոփագիր
+        </span>
+        <h2 id="result-student-name" class="font-serifArm text-2xl sm:text-3xl font-bold text-ink mb-6"></h2>
+
+        <!-- Score & Grade Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto mb-6">
+          <div class="bg-parchment border border-bronze-light/70 rounded-xl p-5">
+            <div class="text-xs uppercase tracking-wider text-taupe mb-1">Ճիշտ պատասխաններ</div>
+            <div id="result-score" class="font-serifArm text-3xl sm:text-4xl font-bold text-pomegranate">0 / 20</div>
+          </div>
+          <div class="bg-parchment border border-bronze-light/70 rounded-xl p-5">
+            <div class="text-xs uppercase tracking-wider text-taupe mb-1">Գնահատական</div>
+            <div id="result-grade" class="font-serifArm text-3xl sm:text-4xl font-bold text-bronze">0 / 10</div>
+          </div>
+        </div>
+
+        <p id="result-message" class="font-serifArm text-base sm:text-lg text-ink max-w-lg mx-auto mb-4"></p>
+        <p id="save-status" class="text-xs text-taupe mb-8"></p>
+      </div>
+
+      <div class="ornament-line my-6">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0L10.2 5.8L16 8L10.2 10.2L8 16L5.8 10.2L0 8L5.8 5.8L8 0Z" />
+        </svg>
+      </div>
+
+      <!-- Review Section Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 class="font-serifArm text-lg font-semibold text-ink">Պատասխանների վերլուծություն</h3>
+        <button
+          type="button"
+          id="toggle-review-btn"
+          class="text-sm text-pomegranate hover:underline font-medium"
+        >
+          Թաքցնել ցանկը
+        </button>
+      </div>
+
+      <div id="review-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-2"></div>
+
+      <div class="mt-8 pt-6 border-t border-bronze-light/50 text-center">
+        <button
+          type="button"
+          id="restart-btn"
+          class="px-7 py-3 rounded-lg bg-pomegranate hover:bg-pomegranate-dark text-cream font-serifArm font-semibold text-base transition shadow-sm"
+        >
+          Վերադառնալ սկիզբ
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ADMIN DASHBOARD ==================== -->
+    <section id="admin-screen" class="hidden manuscript-frame rounded-xl p-6 sm:p-8 page-reveal">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-bronze-light/60">
+        <div>
+          <span class="text-xs uppercase tracking-[0.2em] text-bronze font-semibold block mb-1">
+            Ուսուցչի վահանակ
+          </span>
+          <h2 class="font-serifArm text-2xl sm:text-3xl font-bold text-pomegranate">
+            Արդյունքների աղյուսակ
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            id="export-csv-btn"
+            class="px-4 py-2 rounded-lg border border-bronze text-bronze hover:bg-bronze hover:text-cream text-sm font-medium transition"
+          >
+            Արտահանել CSV
+          </button>
+          <button
+            type="button"
+            id="close-admin-btn"
+            class="px-4 py-2 rounded-lg bg-pomegranate hover:bg-pomegranate-dark text-cream text-sm font-medium transition"
+          >
+            Փակել
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="bg-parchment border border-bronze-light/70 rounded-lg p-4 text-center">
+          <div class="text-xs text-taupe uppercase tracking-wider mb-1">Մասնակիցներ</div>
+          <div id="stat-total" class="font-serifArm text-2xl font-bold text-ink">0</div>
+        </div>
+        <div class="bg-parchment border border-bronze-light/70 rounded-lg p-4 text-center">
+          <div class="text-xs text-taupe uppercase tracking-wider mb-1">Միջին միավոր</div>
+          <div id="stat-avg" class="font-serifArm text-2xl font-bold text-bronze">0 / 20</div>
+        </div>
+        <div class="bg-parchment border border-bronze-light/70 rounded-lg p-4 text-center">
+          <div class="text-xs text-taupe uppercase tracking-wider mb-1">Ամենաբարձր միավոր</div>
+          <div id="stat-max" class="font-serifArm text-2xl font-bold text-pomegranate">0 / 20</div>
+        </div>
+      </div>
+
+      <!-- Results Table -->
+      <div class="overflow-x-auto border border-bronze-light/70 rounded-lg bg-cream">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-parchment border-b border-bronze-light/80 font-serifArm text-ink">
+              <th class="py-3 px-4 font-semibold">Անուն Ազգանուն</th>
+              <th class="py-3 px-4 font-semibold whitespace-nowrap">Ամսաթիվ</th>
+              <th class="py-3 px-4 font-semibold text-center whitespace-nowrap">Ճիշտ (20-ից)</th>
+              <th class="py-3 px-4 font-semibold text-center whitespace-nowrap">Գնահատական</th>
+              <th class="py-3 px-4 font-semibold text-right whitespace-nowrap">Գործողություն</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body" class="divide-y divide-bronze-light/40">
+            <tr>
+              <td colspan="5" class="py-8 text-center text-taupe">Տվյալները բեռնվում են...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer with Admin Link -->
+  <footer class="w-full max-w-4xl mx-auto px-4 py-6 text-center text-xs text-taupe">
+    <p class="font-serifArm mb-1">Հայ գրականության Ոսկեդար</p>
+    <button
+      type="button"
+      id="open-admin-modal-btn"
+      class="text-taupe/70 hover:text-pomegranate underline underline-offset-4 transition"
+    >
+      Ուսուցչի / Ադմինի մուտք
+    </button>
+  </footer>
+
+  <!-- ==================== ADMIN PASSWORD MODAL ==================== -->
+  <div
+    id="admin-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-xs p-4"
+  >
+    <div class="manuscript-frame rounded-xl p-6 sm:p-8 w-full max-w-sm page-reveal">
+      <h3 class="font-serifArm text-xl font-bold text-pomegranate mb-2 text-center">
+        Ադմինի մուտք
+      </h3>
+      <p class="text-sm text-taupe text-center mb-5">
+        Արդյունքները դիտելու համար մուտքագրեք գաղտնաբառը։
+      </p>
+      <form id="admin-login-form" class="space-y-4">
+        <input
+          type="password"
+          id="admin-password-input"
+          placeholder="Գաղտնաբառ"
+          required
+          class="w-full px-4 py-2.5 rounded-lg bg-parchment border border-bronze-light text-ink focus:outline-none focus:border-pomegranate focus:ring-1 focus:ring-pomegranate"
+        />
+        <p id="admin-auth-error" class="text-xs text-pomegranate hidden text-center">
+          Սխալ գաղտնաբառ։ Փորձեք կրկին։
+        </p>
+        <div class="flex gap-3">
+          <button
+            type="button"
+            id="cancel-admin-modal-btn"
+            class="flex-1 py-2.5 rounded-lg border border-bronze-light text-taupe hover:text-ink text-sm font-medium transition"
+          >
+            Չեղարկել
+          </button>
+          <button
+            type="submit"
+            class="flex-1 py-2.5 rounded-lg bg-pomegranate hover:bg-pomegranate-dark text-cream font-serifArm font-semibold text-sm transition"
+          >
+            Մուտք
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== STUDENT DETAIL MODAL (ADMIN) ==================== -->
+  <div
+    id="detail-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-xs p-4"
+  >
+    <div class="manuscript-frame rounded-xl p-6 sm:p-8 w-full max-w-2xl max-h-[85vh] flex flex-col page-reveal">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-bronze-light/60 mb-4">
+        <div>
+          <h3 id="detail-student-name" class="font-serifArm text-xl font-bold text-pomegranate"></h3>
+          <p id="detail-student-meta" class="text-sm text-taupe mt-0.5"></p>
+        </div>
+        <button
+          type="button"
+          id="close-detail-modal-btn"
+          class="text-taupe hover:text-ink text-xl font-bold px-2"
+          aria-label="Փակել"
+        >
+          &times;
+        </button>
+      </div>
+      <div id="detail-answers-list" class="space-y-3 overflow-y-auto pr-2 flex-grow"></div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT (FIREBASE + LOGIC) ==================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      serverTimestamp,
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    // Default password for the Admin Dashboard (change this value as needed)
+    const ADMIN_PASSWORD = 'admin2026';
+
+    // Real Firebase configuration for ARM PROJECT
+    const firebaseConfig = {
+      apiKey: 'AIzaSyCXIG7ZliKW0cSbb-PFD-HcVxC-EKST_pA',
+      authDomain: 'arm-project-37609.firebaseapp.com',
+      projectId: 'arm-project-37609',
+      storageBucket: 'arm-project-37609.firebasestorage.app',
+      messagingSenderId: '674109874449',
+      appId: '1:674109874449:web:9d12d9cc30a5d53137acb0',
+      measurementId: 'G-6BLDXH28Q6',
+    };
+
+    // Initialize Firebase & Firestore
+    let db = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+    } catch (err) {
+      console.error('Firebase initialization error:', err);
+    }
+
+    // Option letters in Armenian
+    const ARMENIAN_LETTERS = ['Ա', 'Բ', 'Գ', 'Դ'];
+
+    // The 20 Armenian Literature Questions
+    const QUESTIONS = [
+      {
+        question: 'Ո՞վ է հորինել հայոց այբուբենը և ե՞րբ է դա տեղի ունեցել։',
+        options: [
+          'Մեսրոպ Մաշտոցը՝ 405 թվականին',
+          'Սահակ Պարթևը՝ 301 թվականին',
+          'Գրիգոր Լուսավորիչը՝ 387 թվականին',
+          'Մովսես Խորենացին՝ 451 թվականին',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ի՞նչ դեր է ունեցել Սահակ Պարթևը հայ գրերի ստեղծման և Աստվածաշնչի թարգմանության գործում։',
+        options: [
+          'Հոգևոր առաջնորդն էր, ով աջակցեց Մաշտոցին և անձամբ մասնակցեց թարգմանությանը',
+          'Պարսից դեսպանն էր, որը փորձում էր արգելել գրերի ստեղծումը',
+          'Եդեսիայի դպրոցի տնօրենն էր',
+          'Հայկական զորքի սպարապետն էր Ավարայրում',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ինչու՞ է 5-րդ դարը կոչվում հայ գրականության «Ոսկեդար»։',
+        options: [
+          'Քանի որ այդ դարում ստեղծվեցին հայոց գրերը, թարգմանվեց Աստվածաշունչը և ծաղկեցին պատմագրությունն ու մշակույթը',
+          'Քանի որ Հայաստանում հայտնաբերվեցին ոսկու մեծ հանքեր',
+          'Քանի որ այդ դարում հայերը գրավեցին Կոստանդնուպոլիսը',
+          'Քանի որ վերացվեցին բոլոր հարկերը երկրում',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ինչպե՞ս է ազդել հայոց գրերի գյուտը հայ ժողովրդի կրթության, մշակույթի և ազգային ինքնության վրա։',
+        options: [
+          'Պահպանեց ազգային ինքնությունը, ստեղծեց դպրոցներ և հարուստ գրականություն',
+          'Թուլացրեց հայերենի դերը՝ դարձնելով այն օգտագործելի միայն առևտրում',
+          'Հանգեցրեց հունարենի և ասորերենի պարտադիր ուսուցմանը բոլոր դպրոցներում',
+          'Դադարեցրեց դպրոցների գործունեությունը Հայաստանում',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Որո՞նք են հայ եկեղեցական երաժշտության (շարականների) առաջին հեղինակները և ի՞նչ նշանակություն ունեն դրանք։',
+        options: [
+          'Մեսրոպ Մաշտոցը և Սահակ Պարթևը՝ դրանք հիմք դրեցին հայ հոգևոր երաժշտությանը',
+          'Տրդատ Գ-ն և Արշակ Բ-ն՝ դրանք ռազմական երգեր էին',
+          'Եղիշեն և Ղազար Փարպեցին՝ դրանք օգտագործվում էին միայն առևտրում',
+          'Վահան Մամիկոնյանը և Սահակ Բագրատունին՝ դրանք օրենսդրական երգեր էին',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ինչպե՞ս է տարածվել քրիստոնեությունը Հայաստանում։',
+        options: [
+          'Գրիգոր Լուսավորչի և Տրդատ Գ արքայի շնորհիվ հռչակվեց պետական կրոն 301 թվականին',
+          'Պարսկաստանի արքայական հրամանով 451 թվականին',
+          'Մովսես Խորենացու պատմության հրապարակումից հետո',
+          'Նվարսակի պայմանագրի արդյունքում 484 թվականին',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ի՞նչ կապ ունի Մեսրոպ Մաշտոցի և Սահակ Պարթևի գործունեությունը Եդեսիա և Կոստանդնուպոլիս քաղաքների հետ։',
+        options: [
+          'Այդ քաղաքներում նրանք կատարել են գիտական-թարգմանչական աշխատանքներ և կապ հաստատել կրթական կենտրոնների հետ',
+          'Այդ քաղաքները Հայաստանի մայրաքաղաքներն էին 5-րդ դարում',
+          'Այդտեղ տեղի ունեցան Ավարայրի ճակատամարտի գլխավոր մարտերը',
+          'Նրանք այդտեղ աքսորվել էին պարսից արքայի հրամանով',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ինչու՞ էր կարևոր Աստվածաշնչի հայերեն թարգմանությունը և ի՞նչ ազդեցություն ունեցավ այն հայ մշակույթի վրա։',
+        options: [
+          'Այն հիմք դրեց գրական գրաբարին, զարգացրեց լեզուն և հարստացրեց ազգային մշակույթը',
+          'Այն թարգմանվեց միայն պարսիկ դեսպաններին ուղարկելու համար',
+          'Այն փոխարինեց հայոց պատմության բոլոր գրքերին',
+          'Այն գրվել էր հունարեն տառերով',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ի՞նչ նշանակություն ուներ «Սուրբ Պատարագ»-ի ստեղծումը հայ եկեղեցական երաժշտության և ազգային ինքնության համար։',
+        options: [
+          'Միավորեց հավատացյալներին, ամրապնդեց ազգային ինքնությունը և զարգացրեց հոգևոր երաժշտությունը',
+          'Այն օգտագործվում էր միայն թագավորական պալատի տոների ժամանակ',
+          'Այն արգելվեց 5-րդ դարում և վերականգնվեց միայն 20-րդ դարում',
+          'Այն գրվել էր բացառապես ասորերեն լեզվով',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ինչպե՞ս է հայ եկեղեցին նպաստել հայոց լեզվի, գրականության և կրթության պահպանմանն ու զարգացմանը 5-րդ դարում և դրանից հետո։',
+        options: [
+          'Հիմնադրել է դպրոցներ, պահպանել ձեռագրեր և աջակցել հայերենով կրթությանը',
+          'Փակել է բոլոր դպրոցներն ու գրադարանները',
+          'Արգելել է պատմական երկերի ստեղծումը',
+          'Տարածել է միայն օտարալեզու գրականություն',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ու՞մ աջակցությամբ Մաշտոցը ստեղծեց հայկական այբուբենը։',
+        options: [
+          'Վռամշապուհ արքա և Սահակ Պարթև',
+          'Տրդատ Գ արքա և Գրիգոր Լուսավորիչ',
+          'Արշակ Բ արքա և Ներսես Մեծ',
+          'Պապ արքա և Հուսիկ կաթողիկոս',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ի՞նչ է խորհրդանշել առաջին թարգմանված նախադասությունը Կորյունի համար։',
+        options: [
+          'Նոր գիրը ծառայել է իմաստության ու հավատի',
+          'Նոր գիրը ծառայել է միայն առևտրին ու դիվանագիտությանը',
+          'Այբուբենը ստեղծվել է բացառապես ռազմական հաղորդագրությունների համար',
+          'Հայոց լեզուն պետք է փոխարինվեր հունարենով',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ո՞ր իրադարձությունն է Ագաթանգեղոսի «Հայոց պատմություն» երկի կենտրոնում։',
+        options: [
+          'Քրիստոնեության ընդունումը',
+          'Ավարայրի ճակատամարտը',
+          'Հայոց գրերի գյուտը',
+          'Արշակավանի կառուցումը',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ում երկի մեջ է խոսվում Արշակ Բ-ի գերության մասին Անհուշ բերդում։',
+        options: [
+          'Եղիշե',
+          'Փավստոս Բուզանդ',
+          'Ագաթանգեղոս',
+          'Ղազար Փարպեցի',
+        ],
+        correct: 1,
+      },
+      {
+        question: 'Ո՞ր ճակատամարտն է լուսաբանել Եղիշեն։',
+        options: [
+          'Ավնիկի ճակատամարտ',
+          'Սարիղամիշի ճակատամարտ',
+          'Վայոց ձորի ճակատամարտ',
+          'Ավարայրի ճակատամարտ',
+        ],
+        correct: 3,
+      },
+      {
+        question: 'Ինչպե՞ս է Ղազար Փարպեցին ներկայացնում Վահան Մամիկոնյանին։',
+        options: [
+          'Վարդան Մամիկոնյանի գործի շարունակող',
+          'Պարսից արքունիքի հավատարիմ դաշնակից',
+          'Քրիստոնեության հակառակորդ և մերժող',
+          'Հայոց գրերի գյուտի հիմնական նախաձեռնող',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ու՞մ պատվերով է Մովսես Խորենացին գրել «Հայոց պատմությունը» երկը։',
+        options: [
+          'Սահակ Բագրատունի',
+          'Վռամշապուհ արքա',
+          'Սահակ Պարթև',
+          'Վարդան Մամիկոնյան',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Որ երկրների համար Մաշտոցը ապագայում ստեղծեց գրեր։',
+        options: [
+          'Վրաստան և Աղվանք',
+          'Հունաստան և Ասորիք',
+          'Պարսկաստան և Եգիպտոս',
+          'Բյուզանդիա և Հռոմ',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ինչո՞ւ է Եղիշեն Ավարայրի ռազմական պարտությունը համարում բարոյական հաղթանակ։',
+        options: [
+          'Քանի որ պետական կառույցների բացակայության պայմաններում դրանք ապահովում են ազգի միասնությունն ու ինքնապաշտպանությունը։',
+          'Քանի որ այդ պահից արգելվում է ցանկացած տնտեսական և արհեստագործական գործունեություն երկրում։',
+          'Քանի որ պարսկական իշխանությունները պարտադրում էին միայն այդ երեք ոլորտների զարգացումը։',
+          'Քանի որ դրանք փոխարինում էին ռազմական բանակին արտաքին արշավանքների ժամանակ։',
+        ],
+        correct: 0,
+      },
+      {
+        question: 'Ինչո՞վ է Վահանանց պատերազմի ավարտը (Նվարսակի պայմանագիրը) Ղազար Փարպեցու մոտ տարբերվում Վարդանանց պատերազմի արդյունքից։',
+        options: [
+          'Այն հանգեցնում է պաշտոնական պայմանագրի, որով Պարսկաստանը ճանաչում է հայերի կրոնական ազատությունը և ցույց է տալիս ազատագրական պայքարի հաղթական ավարտի հնարավորությունը։',
+          'Այն ավարտվում է երկրի վերջնական բաժանմամբ Բյուզանդիայի և Պարսկաստանի միջև։',
+          'Այն հանգեցնում է հայոց արքայի գերեվարմանը Անհուշ բերդում։',
+          'Այն ամբողջությամբ վերացնում է նախարարական իշխանությունը Հայաստանում։',
+        ],
+        correct: 0,
+      },
+    ];
+
+    let resultsUnsubscribe = null;
+    let cachedResults = [];
+
+    // Application State
+    let studentName = '';
+    let currentQuestionIndex = 0;
+    let selectedAnswers = new Array(QUESTIONS.length).fill(null);
+
+    // DOM Elements
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const adminScreen = document.getElementById('admin-screen');
+
+    const startForm = document.getElementById('start-form');
+    const studentNameInput = document.getElementById('student-name');
+    const nameError = document.getElementById('name-error');
+
+    const questionCounter = document.getElementById('question-counter');
+    const quizStudentDisplay = document.getElementById('quiz-student-display');
+    const progressBar = document.getElementById('progress-bar');
+    const questionContainer = document.getElementById('question-container');
+    const questionText = document.getElementById('question-text');
+    const optionsList = document.getElementById('options-list');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    const resultStudentName = document.getElementById('result-student-name');
+    const resultScore = document.getElementById('result-score');
+    const resultGrade = document.getElementById('result-grade');
+    const resultMessage = document.getElementById('result-message');
+    const saveStatus = document.getElementById('save-status');
+    const reviewList = document.getElementById('review-list');
+    const toggleReviewBtn = document.getElementById('toggle-review-btn');
+    const restartBtn = document.getElementById('restart-btn');
+
+    const openAdminModalBtn = document.getElementById('open-admin-modal-btn');
+    const adminModal = document.getElementById('admin-modal');
+    const adminLoginForm = document.getElementById('admin-login-form');
+    const adminPasswordInput = document.getElementById('admin-password-input');
+    const adminAuthError = document.getElementById('admin-auth-error');
+    const cancelAdminModalBtn = document.getElementById('cancel-admin-modal-btn');
+    const closeAdminBtn = document.getElementById('close-admin-btn');
+    const exportCsvBtn = document.getElementById('export-csv-btn');
+    const adminTableBody = document.getElementById('admin-table-body');
+    const statTotal = document.getElementById('stat-total');
+    const statAvg = document.getElementById('stat-avg');
+    const statMax = document.getElementById('stat-max');
+
+    const detailModal = document.getElementById('detail-modal');
+    const detailStudentName = document.getElementById('detail-student-name');
+    const detailStudentMeta = document.getElementById('detail-student-meta');
+    const detailAnswersList = document.getElementById('detail-answers-list');
+    const closeDetailModalBtn = document.getElementById('close-detail-modal-btn');
+
+    // Screen Switcher
+    function showScreen(screen) {
+      [welcomeScreen, quizScreen, resultScreen, adminScreen].forEach((el) => {
+        el.classList.add('hidden');
+      });
+      screen.classList.remove('hidden');
+      screen.classList.remove('page-reveal');
+      void screen.offsetWidth;
+      screen.classList.add('page-reveal');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Start Quiz
+    startForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = studentNameInput.value.trim();
+      if (!val) {
+        nameError.classList.remove('hidden');
+        return;
+      }
+      nameError.classList.add('hidden');
+      studentName = val;
+      currentQuestionIndex = 0;
+      selectedAnswers = new Array(QUESTIONS.length).fill(null);
+      quizStudentDisplay.textContent = studentName;
+      showScreen(quizScreen);
+      renderQuestion();
+    });
+
+    // Render Current Question
+    function renderQuestion() {
+      const q = QUESTIONS[currentQuestionIndex];
+      questionCounter.textContent = `Հարց ${currentQuestionIndex + 1} / ${QUESTIONS.length}`;
+      const progressPercent = ((currentQuestionIndex + 1) / QUESTIONS.length) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+
+      questionContainer.classList.remove('page-reveal');
+      void questionContainer.offsetWidth;
+      questionContainer.classList.add('page-reveal');
+
+      questionText.textContent = q.question;
+      optionsList.innerHTML = '';
+
+      const currentSelection = selectedAnswers[currentQuestionIndex];
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSelected = currentSelection === idx;
+
+        btn.className = `w-full text-left p-4 rounded-xl border transition flex items-start gap-3.5 group ${
+          isSelected
+            ? 'bg-pomegranate/5 border-pomegranate ring-1 ring-pomegranate shadow-sm'
+            : 'bg-parchment/70 border-bronze-light/80 hover:border-bronze hover:bg-parchment'
+        }`;
+
+        btn.innerHTML = `
+          <span class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-serifArm font-bold text-sm border transition ${
+            isSelected
+              ? 'bg-pomegranate text-cream border-pomegranate'
+              : 'bg-cream text-pomegranate border-bronze-light group-hover:border-bronze'
+          }">
+            ${ARMENIAN_LETTERS[idx]}
+          </span>
+          <span class="text-sm sm:text-base text-ink leading-relaxed pt-0.5">${opt}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          selectedAnswers[currentQuestionIndex] = idx;
+          renderQuestion();
+        });
+
+        optionsList.appendChild(btn);
+      });
+
+      prevBtn.disabled = currentQuestionIndex === 0;
+      nextBtn.disabled = currentSelection === null;
+      nextBtn.textContent =
+        currentQuestionIndex === QUESTIONS.length - 1
+          ? 'Ավարտել և տեսնել արդյունքը'
+          : 'Հաջորդ հարցը';
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (selectedAnswers[currentQuestionIndex] === null) return;
+      if (currentQuestionIndex < QUESTIONS.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    // Finish Quiz & Calculate Score
+    async function finishQuiz() {
+      let score = 0;
+      const detailedAnswers = QUESTIONS.map((q, idx) => {
+        const selectedIndex = selectedAnswers[idx];
+        const isCorrect = selectedIndex === q.correct;
+        if (isCorrect) score++;
+        return {
+          questionIndex: idx,
+          selectedIndex,
+          isCorrect,
+        };
+      });
+
+      const gradeOutOf10 = Math.round((score / QUESTIONS.length) * 10);
+
+      resultStudentName.textContent = studentName;
+      resultScore.textContent = `${score} / ${QUESTIONS.length}`;
+      resultGrade.textContent = `${gradeOutOf10} / 10`;
+
+      if (gradeOutOf10 >= 9) {
+        resultMessage.textContent = 'Գերազանց արդյունք։ Դուք փայլուն գիտեք հայ գրականության Ոսկեդարը։';
+      } else if (gradeOutOf10 >= 7) {
+        resultMessage.textContent = 'Շատ լավ աշխատանք։ Ոսկեդարի հիմնական փաստերը լավ եք յուրացրել։';
+      } else if (gradeOutOf10 >= 5) {
+        resultMessage.textContent = 'Լավ փորձ է։ Կրկնեք սխալված հարցերը և արդյունքն էլ ավելի բարձր կլինի։';
+      } else {
+        resultMessage.textContent = 'Արժե նորից ուսումնասիրել Ոսկեդարի նյութը և փորձել կրկին։';
+      }
+
+      // Render Student Review List
+      reviewList.innerHTML = '';
+      QUESTIONS.forEach((q, idx) => {
+        const userAns = selectedAnswers[idx];
+        const isCorrect = userAns === q.correct;
+        const item = document.createElement('div');
+        item.className = `p-4 rounded-lg border text-sm ${
+          isCorrect ? 'bg-sage-bg border-sage/30' : 'bg-err-bg border-pomegranate/30'
+        }`;
+        item.innerHTML = `
+          <div class="font-serifArm font-semibold text-ink mb-2">${idx + 1}. ${q.question}</div>
+          <div class="${isCorrect ? 'text-sage' : 'text-pomegranate'}">
+            Ձեր պատասխանը՝ <span class="font-medium">${ARMENIAN_LETTERS[userAns]}. ${q.options[userAns]}</span>
+          </div>
+          ${
+            !isCorrect
+              ? `<div class="text-sage mt-1">Ճիշտ պատասխանը՝ <span class="font-medium">${ARMENIAN_LETTERS[q.correct]}. ${q.options[q.correct]}</span></div>`
+              : ''
+          }
+        `;
+        reviewList.appendChild(item);
+      });
+
+      showScreen(resultScreen);
+
+      // Save result to Firestore collection "quiz_results"
+      if (db) {
+        saveStatus.textContent = 'Արդյունքը պահպանվում է...';
+        try {
+          const resultsCol = collection(db, 'quiz_results');
+          await addDoc(resultsCol, {
+            studentName,
+            score,
+            totalQuestions: QUESTIONS.length,
+            gradeOutOf10,
+            timestamp: Date.now(),
+            createdAt: serverTimestamp(),
+            answers: detailedAnswers,
+          });
+          saveStatus.textContent = 'Արդյունքը հաջողությամբ պահպանվել է։';
+        } catch (err) {
+          console.error('Error saving result:', err);
+          saveStatus.textContent = 'Չհաջողվեց պահպանել սերվերում, սակայն Ձեր արդյունքը ցուցադրված է վերևում։';
+        }
+      } else {
+        saveStatus.textContent = '';
+      }
+    }
+
+    // Toggle review visibility
+    toggleReviewBtn.addEventListener('click', () => {
+      const hidden = reviewList.classList.toggle('hidden');
+      toggleReviewBtn.textContent = hidden ? 'Ցույց տալ ցանկը' : 'Թաքցնել ցանկը';
+    });
+
+    // Return to Start
+    restartBtn.addEventListener('click', () => {
+      studentNameInput.value = '';
+      showScreen(welcomeScreen);
+    });
+
+    // ==================== ADMIN DASHBOARD LOGIC ====================
+    openAdminModalBtn.addEventListener('click', () => {
+      adminPasswordInput.value = '';
+      adminAuthError.classList.add('hidden');
+      adminModal.classList.remove('hidden');
+      adminModal.classList.add('flex');
+      setTimeout(() => adminPasswordInput.focus(), 100);
+    });
+
+    cancelAdminModalBtn.addEventListener('click', () => {
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+    });
+
+    adminLoginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (adminPasswordInput.value === ADMIN_PASSWORD) {
+        adminModal.classList.add('hidden');
+        adminModal.classList.remove('flex');
+        showScreen(adminScreen);
+        subscribeToResults();
+      } else {
+        adminAuthError.classList.remove('hidden');
+      }
+    });
+
+    closeAdminBtn.addEventListener('click', () => {
+      if (resultsUnsubscribe) {
+        resultsUnsubscribe();
+        resultsUnsubscribe = null;
+      }
+      showScreen(welcomeScreen);
+    });
+
+    function subscribeToResults() {
+      if (!db) {
+        adminTableBody.innerHTML =
+          '<tr><td colspan="5" class="py-8 text-center text-taupe">Տվյալների բազան հասանելի չէ։</td></tr>';
+        return;
+      }
+
+      if (resultsUnsubscribe) {
+        resultsUnsubscribe();
+      }
+
+      const resultsCol = collection(db, 'quiz_results');
+      resultsUnsubscribe = onSnapshot(
+        resultsCol,
+        (snapshot) => {
+          const rows = [];
+          snapshot.forEach((docSnap) => {
+            rows.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          // Sort in JavaScript memory (newest first)
+          rows.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          cachedResults = rows;
+          renderAdminTable(rows);
+        },
+        (err) => {
+          console.error('Error fetching results:', err);
+          adminTableBody.innerHTML =
+            '<tr><td colspan="5" class="py-8 text-center text-pomegranate">Սխալ՝ տվյալները բեռնելիս։</td></tr>';
+        }
+      );
+    }
+
+    function formatDate(ts) {
+      if (!ts) return '—';
+      const d = new Date(ts);
+      return d.toLocaleString('hy-AM', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    }
+
+    function renderAdminTable(rows) {
+      statTotal.textContent = rows.length;
+      if (rows.length === 0) {
+        statAvg.textContent = '0 / 20';
+        statMax.textContent = '0 / 20';
+        adminTableBody.innerHTML =
+          '<tr><td colspan="5" class="py-8 text-center text-taupe">Դեռևս գրանցված արդյունքներ չկան։</td></tr>';
+        return;
+      }
+
+      const totalScore = rows.reduce((sum, r) => sum + (Number(r.score) || 0), 0);
+      const avg = (totalScore / rows.length).toFixed(1);
+      const max = Math.max(...rows.map((r) => Number(r.score) || 0));
+      statAvg.textContent = `${avg} / 20`;
+      statMax.textContent = `${max} / 20`;
+
+      adminTableBody.innerHTML = '';
+      rows.forEach((row) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-parchment/60 transition';
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-medium text-ink">${escapeHtml(row.studentName || 'Անանուն')}</td>
+          <td class="py-3 px-4 text-taupe whitespace-nowrap">${formatDate(row.timestamp)}</td>
+          <td class="py-3 px-4 text-center font-serifArm font-semibold text-ink">${row.score ?? 0} / ${row.totalQuestions ?? 20}</td>
+          <td class="py-3 px-4 text-center">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-pomegranate/10 text-pomegranate border border-pomegranate/20">
+              ${row.gradeOutOf10 ?? 0} / 10
+            </span>
+          </td>
+          <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+            <button type="button" data-action="detail" data-id="${row.id}" class="text-xs font-medium text-bronze hover:text-pomegranate underline underline-offset-2">
+              Մանրամասն
+            </button>
+            <button type="button" data-action="delete" data-id="${row.id}" class="text-xs font-medium text-pomegranate/70 hover:text-pomegranate">
+              Ջնջել
+            </button>
+          </td>
+        `;
+
+        tr.querySelector('[data-action="detail"]').addEventListener('click', () => {
+          openDetailModal(row);
+        });
+
+        tr.querySelector('[data-action="delete"]').addEventListener('click', async () => {
+          if (!db) return;
+          try {
+            const docRef = doc(db, 'quiz_results', row.id);
+            await deleteDoc(docRef);
+          } catch (err) {
+            console.error('Delete error:', err);
+          }
+        });
+
+        adminTableBody.appendChild(tr);
+      });
+    }
+
+    function openDetailModal(row) {
+      detailStudentName.textContent = row.studentName || 'Անանուն';
+      detailStudentMeta.textContent = `${formatDate(row.timestamp)} • ${row.score}/${row.totalQuestions} (${row.gradeOutOf10}/10)`;
+      detailAnswersList.innerHTML = '';
+
+      const answers = Array.isArray(row.answers) ? row.answers : [];
+      if (answers.length === 0) {
+        detailAnswersList.innerHTML =
+          '<p class="text-sm text-taupe text-center py-6">Մանրամասն պատասխանները հասանելի չեն։</p>';
+      } else {
+        answers.forEach((ans) => {
+          const q = QUESTIONS[ans.questionIndex];
+          if (!q) return;
+          const isCorrect = !!ans.isCorrect;
+          const div = document.createElement('div');
+          div.className = `p-3.5 rounded-lg border text-sm ${
+            isCorrect ? 'bg-sage-bg border-sage/30' : 'bg-err-bg border-pomegranate/30'
+          }`;
+          const selectedText =
+            typeof ans.selectedIndex === 'number' && q.options[ans.selectedIndex]
+              ? `${ARMENIAN_LETTERS[ans.selectedIndex]}. ${q.options[ans.selectedIndex]}`
+              : 'Չի պատասխանել';
+          div.innerHTML = `
+            <div class="font-serifArm font-semibold text-ink mb-1">${ans.questionIndex + 1}. ${q.question}</div>
+            <div class="${isCorrect ? 'text-sage' : 'text-pomegranate'}">Պատասխան՝ ${selectedText}</div>
+            ${
+              !isCorrect
+                ? `<div class="text-sage mt-0.5">Ճիշտ՝ ${ARMENIAN_LETTERS[q.correct]}. ${q.options[q.correct]}</div>`
+                : ''
+            }
+          `;
+          detailAnswersList.appendChild(div);
+        });
+      }
+
+      detailModal.classList.remove('hidden');
+      detailModal.classList.add('flex');
+    }
+
+    closeDetailModalBtn.addEventListener('click', () => {
+      detailModal.classList.add('hidden');
+      detailModal.classList.remove('flex');
+    });
+
+    // Export CSV
+    exportCsvBtn.addEventListener('click', () => {
+      if (cachedResults.length === 0) return;
+      const headers = ['Անուն Ազգանուն', 'Ամսաթիվ', 'Ճիշտ պատասխաններ', 'Ընդհանուր հարցեր', 'Գնահատական (10-ից)'];
+      const csvRows = [
+        headers.join(','),
+        ...cachedResults.map((r) => [
+          `"${(r.studentName || '').replace(/"/g, '""')}"`,
+          `"${formatDate(r.timestamp)}"`,
+          r.score ?? 0,
+          r.totalQuestions ?? 20,
+          r.gradeOutOf10 ?? 0,
+        ].join(',')),
+      ];
+      // Add BOM so Excel opens Armenian UTF-8 correctly
+      const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'armenian_literature_quiz_results.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
