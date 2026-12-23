@@ -85,10 +85,10 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-pomegranate selection:text-cream">
 
-  <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-grow flex flex-col justify-center">
+  <main class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-grow flex flex-col justify-center">
 
     <!-- ==================== 1. WELCOME SCREEN ==================== -->
-    <section id="welcome-screen" class="manuscript-frame rounded-xl p-6 sm:p-12 text-center page-reveal">
+    <section id="welcome-screen" class="manuscript-frame rounded-xl p-6 sm:p-12 text-center page-reveal max-w-4xl mx-auto w-full">
       <div class="mb-3">
         <span class="inline-block text-xs uppercase tracking-[0.25em] text-bronze font-semibold">
           Մայիսյան հերոսամարտեր • 1918 թ.
@@ -109,8 +109,16 @@
         Ստուգողական վիկտորինա
       </p>
       <p class="text-sm sm:text-base text-taupe max-w-xl mx-auto mb-8 leading-relaxed">
-        Վիկտորինան բաղկացած է 10 հարցից՝ նվիրված 1918 թ. մայիսի 24–29-ի Ղարաքիլիսայի հերոսամարտին։ Հարցերի և պատասխանների հերթականությունը ամեն անգամ փոխվում է։
+        Վիկտորինան բաղկացած է 10 հարցից՝ նվիրված 1918 թ. մայիսի 24–29-ի Ղարաքիլիսայի հերոսամարտին։
       </p>
+
+      <div id="quiz-closed-banner" class="hidden max-w-md mx-auto mb-6 p-4 rounded-lg bg-err-bg border border-pomegranate/30 text-pomegranate text-sm font-medium">
+        Վիկտորինան ժամանակավորապես փակված է ուսուցչի կողմից։
+      </div>
+
+      <div id="already-taken-banner" class="hidden max-w-md mx-auto mb-6 p-4 rounded-lg bg-parchment border border-bronze/50 text-ink text-sm">
+        Դուք արդեն անցել եք այս վիկտորինան այս սարքից։
+      </div>
 
       <form id="start-form" class="max-w-md mx-auto space-y-5 text-left">
         <div>
@@ -133,7 +141,8 @@
 
         <button
           type="submit"
-          class="w-full py-3.5 px-6 rounded-lg bg-pomegranate hover:bg-pomegranate-dark text-cream font-serifArm font-semibold text-base sm:text-lg tracking-wide shadow-md transition active:scale-[0.99]"
+          id="start-submit-btn"
+          class="w-full py-3.5 px-6 rounded-lg bg-pomegranate hover:bg-pomegranate-dark disabled:bg-bronze-light/70 disabled:text-taupe disabled:cursor-not-allowed text-cream font-serifArm font-semibold text-base sm:text-lg tracking-wide shadow-md transition active:scale-[0.99]"
         >
           Սկսել վիկտորինան
         </button>
@@ -149,7 +158,7 @@
     </section>
 
     <!-- ==================== 2. QUIZ SCREEN ==================== -->
-    <section id="quiz-screen" class="hidden manuscript-frame rounded-xl p-6 sm:p-10 page-reveal">
+    <section id="quiz-screen" class="hidden manuscript-frame rounded-xl p-6 sm:p-10 page-reveal max-w-4xl mx-auto w-full">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div class="font-serifArm text-sm sm:text-base font-semibold text-pomegranate" id="question-counter">
           Հարց 1 / 10
@@ -187,7 +196,7 @@
     </section>
 
     <!-- ==================== 3. RESULT SCREEN ==================== -->
-    <section id="result-screen" class="hidden manuscript-frame rounded-xl p-6 sm:p-10 page-reveal">
+    <section id="result-screen" class="hidden manuscript-frame rounded-xl p-6 sm:p-10 page-reveal max-w-4xl mx-auto w-full">
       <div class="text-center">
         <span class="inline-block text-xs uppercase tracking-[0.22em] text-bronze font-semibold mb-2">
           Արդյունքների ամփոփագիր
@@ -213,7 +222,6 @@
         <p id="save-status" class="text-xs text-taupe mb-6"></p>
       </div>
 
-      <!-- Leaderboard for students -->
       <div class="mb-8">
         <h3 class="font-serifArm text-lg font-semibold text-pomegranate mb-3">Ընդհանուր վարկանիշային աղյուսակ</h3>
         <div class="overflow-x-auto border border-bronze-light/70 rounded-lg bg-cream max-h-[280px] overflow-y-auto">
@@ -254,13 +262,13 @@
           id="restart-btn"
           class="px-7 py-3 rounded-lg bg-pomegranate hover:bg-pomegranate-dark text-cream font-serifArm font-semibold text-base transition shadow-sm"
         >
-          Կրկին անցնել (նոր հերթականությամբ)
+          Վերադառնալ սկիզբ
         </button>
       </div>
     </section>
 
     <!-- ==================== 4. ADMIN DASHBOARD ==================== -->
-    <section id="admin-screen" class="hidden manuscript-frame rounded-xl p-6 sm:p-8 page-reveal">
+    <section id="admin-screen" class="hidden manuscript-frame rounded-xl p-6 sm:p-8 page-reveal w-full">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-bronze-light/60">
         <div>
           <span class="text-xs uppercase tracking-[0.2em] text-bronze font-semibold block mb-1">
@@ -273,34 +281,97 @@
         <div class="flex flex-wrap gap-2">
           <button
             type="button"
-            id="export-csv-btn"
-            class="px-4 py-2 rounded-lg border border-bronze text-bronze hover:bg-bronze hover:text-cream text-sm font-medium transition"
+            id="open-add-modal-btn"
+            class="px-3.5 py-2 rounded-lg bg-sage text-cream hover:opacity-90 text-xs sm:text-sm font-medium transition"
           >
-            Արտահանել CSV
+            + Ավելացնել
+          </button>
+          <button
+            type="button"
+            id="reset-ranks-btn"
+            class="px-3.5 py-2 rounded-lg border border-bronze text-bronze hover:bg-bronze hover:text-cream text-xs sm:text-sm font-medium transition"
+          >
+            Վերակայել տեղերը
+          </button>
+          <button
+            type="button"
+            id="export-csv-btn"
+            class="px-3.5 py-2 rounded-lg border border-ink/30 text-ink hover:bg-parchment text-xs sm:text-sm font-medium transition"
+          >
+            CSV
+          </button>
+          <button
+            type="button"
+            id="delete-all-btn"
+            class="px-3.5 py-2 rounded-lg border border-pomegranate/40 text-pomegranate hover:bg-err-bg text-xs sm:text-sm font-medium transition"
+          >
+            Ջնջել բոլորը
           </button>
           <button
             type="button"
             id="close-admin-btn"
-            class="px-4 py-2 rounded-lg bg-pomegranate hover:bg-pomegranate-dark text-cream text-sm font-medium transition"
+            class="px-4 py-2 rounded-lg bg-pomegranate hover:bg-pomegranate-dark text-cream text-xs sm:text-sm font-medium transition"
           >
             Փակել
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-        <div class="bg-parchment border border-bronze-light/70 rounded-lg p-4 text-center">
+      <!-- Quiz Settings Bar -->
+      <div class="bg-parchment border border-bronze-light/70 rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+        <span class="font-serifArm font-semibold text-ink">Կարգավորումներ՝</span>
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+          <input type="checkbox" id="setting-is-open" class="w-4 h-4 accent-pomegranate" checked />
+          <span class="text-ink">Թեստը բաց է</span>
+        </label>
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+          <input type="checkbox" id="setting-shuffle" class="w-4 h-4 accent-pomegranate" checked />
+          <span class="text-ink">Խառնել հարցերն ու պատասխանները</span>
+        </label>
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+          <input type="checkbox" id="setting-one-attempt" class="w-4 h-4 accent-pomegranate" />
+          <span class="text-ink">Միայն 1 փորձ (մեկ սարքից)</span>
+        </label>
+        <span id="settings-saved-msg" class="text-xs text-sage ml-auto hidden">Պահպանված է ✓</span>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        <div class="bg-parchment border border-bronze-light/70 rounded-lg p-3.5 text-center">
           <div class="text-xs text-taupe uppercase tracking-wider mb-1">Մասնակիցներ</div>
           <div id="stat-total" class="font-serifArm text-2xl font-bold text-ink">0</div>
         </div>
-        <div class="bg-parchment border border-bronze-light/70 rounded-lg p-4 text-center">
+        <div class="bg-parchment border border-bronze-light/70 rounded-lg p-3.5 text-center">
           <div class="text-xs text-taupe uppercase tracking-wider mb-1">Միջին միավոր</div>
           <div id="stat-avg" class="font-serifArm text-2xl font-bold text-bronze">0 / 10</div>
         </div>
-        <div class="bg-parchment border border-bronze-light/70 rounded-lg p-4 text-center">
-          <div class="text-xs text-taupe uppercase tracking-wider mb-1">Ամենաբարձր միավոր</div>
+        <div class="bg-parchment border border-bronze-light/70 rounded-lg p-3.5 text-center">
+          <div class="text-xs text-taupe uppercase tracking-wider mb-1">Ամենաբարձր</div>
           <div id="stat-max" class="font-serifArm text-2xl font-bold text-pomegranate">0 / 10</div>
         </div>
+        <div class="bg-parchment border border-bronze-light/70 rounded-lg p-3.5 text-center">
+          <div class="text-xs text-taupe uppercase tracking-wider mb-1">Հաջողել են (5+)</div>
+          <div id="stat-pass" class="font-serifArm text-2xl font-bold text-sage">0%</div>
+        </div>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="flex flex-col sm:flex-row gap-3 mb-4">
+        <input
+          type="text"
+          id="admin-search-input"
+          placeholder="Որոնել անունով..."
+          class="flex-1 px-4 py-2 rounded-lg bg-cream border border-bronze-light text-sm text-ink placeholder-taupe/60 focus:outline-none focus:border-pomegranate"
+        />
+        <select
+          id="admin-filter-select"
+          class="px-4 py-2 rounded-lg bg-cream border border-bronze-light text-sm text-ink focus:outline-none focus:border-pomegranate"
+        >
+          <option value="all">Բոլոր արդյունքները</option>
+          <option value="high">Բարձր (8–10)</option>
+          <option value="mid">Միջին (5–7)</option>
+          <option value="low">Ցածր (0–4)</option>
+        </select>
       </div>
 
       <div class="overflow-x-auto border border-bronze-light/70 rounded-lg bg-cream">
@@ -354,17 +425,10 @@
           Սխալ գաղտնաբառ։ Փորձեք կրկին։
         </p>
         <div class="flex gap-3">
-          <button
-            type="button"
-            id="cancel-admin-modal-btn"
-            class="flex-1 py-2.5 rounded-lg border border-bronze-light text-taupe hover:text-ink text-sm font-medium transition"
-          >
+          <button type="button" id="cancel-admin-modal-btn" class="flex-1 py-2.5 rounded-lg border border-bronze-light text-taupe hover:text-ink text-sm font-medium transition">
             Չեղարկել
           </button>
-          <button
-            type="submit"
-            class="flex-1 py-2.5 rounded-lg bg-pomegranate hover:bg-pomegranate-dark text-cream font-serifArm font-semibold text-sm transition"
-          >
+          <button type="submit" class="flex-1 py-2.5 rounded-lg bg-pomegranate hover:bg-pomegranate-dark text-cream font-serifArm font-semibold text-sm transition">
             Մուտք
           </button>
         </div>
@@ -372,46 +436,34 @@
     </div>
   </div>
 
-  <!-- ==================== EDIT RESULT MODAL (ADMIN) ==================== -->
+  <!-- ==================== EDIT / ADD RESULT MODAL (ADMIN) ==================== -->
   <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-xs p-4">
     <div class="manuscript-frame rounded-xl p-6 sm:p-8 w-full max-w-sm page-reveal">
-      <h3 class="font-serifArm text-xl font-bold text-pomegranate mb-1 text-center">Խմբագրել արդյունքը</h3>
-      <p id="edit-student-name-label" class="text-sm text-taupe text-center mb-5"></p>
+      <h3 id="edit-modal-title" class="font-serifArm text-xl font-bold text-pomegranate mb-4 text-center">Խմբագրել արդյունքը</h3>
       <form id="edit-result-form" class="space-y-4">
         <div>
-          <label for="edit-score-input" class="block text-xs font-semibold text-ink mb-1">Միավոր (0–10)</label>
-          <input
-            type="number"
-            id="edit-score-input"
-            min="0"
-            max="10"
-            required
-            class="w-full px-4 py-2 rounded-lg bg-parchment border border-bronze-light text-ink focus:outline-none focus:border-pomegranate"
-          />
+          <label for="edit-name-input" class="block text-xs font-semibold text-ink mb-1">Անուն Ազգանուն</label>
+          <input type="text" id="edit-name-input" required class="w-full px-4 py-2 rounded-lg bg-parchment border border-bronze-light text-ink focus:outline-none focus:border-pomegranate" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="edit-score-input" class="block text-xs font-semibold text-ink mb-1">Միավոր (0–10)</label>
+            <input type="number" id="edit-score-input" min="0" max="10" required class="w-full px-4 py-2 rounded-lg bg-parchment border border-bronze-light text-ink focus:outline-none focus:border-pomegranate" />
+          </div>
+          <div>
+            <label for="edit-grade-input" class="block text-xs font-semibold text-ink mb-1">Գնահատական (0–10)</label>
+            <input type="number" id="edit-grade-input" min="0" max="10" required class="w-full px-4 py-2 rounded-lg bg-parchment border border-bronze-light text-ink focus:outline-none focus:border-pomegranate" />
+          </div>
         </div>
         <div>
-          <label for="edit-grade-input" class="block text-xs font-semibold text-ink mb-1">Գնահատական (0–10)</label>
-          <input
-            type="number"
-            id="edit-grade-input"
-            min="0"
-            max="10"
-            required
-            class="w-full px-4 py-2 rounded-lg bg-parchment border border-bronze-light text-ink focus:outline-none focus:border-pomegranate"
-          />
+          <label for="edit-note-input" class="block text-xs font-semibold text-ink mb-1">Նշում (ոչ պարտադիր)</label>
+          <textarea id="edit-note-input" rows="2" placeholder="Օր.՝ լրացուցիչ պատասխան..." class="w-full px-3 py-2 rounded-lg bg-parchment border border-bronze-light text-sm text-ink focus:outline-none focus:border-pomegranate"></textarea>
         </div>
         <div class="flex gap-3 pt-2">
-          <button
-            type="button"
-            id="cancel-edit-modal-btn"
-            class="flex-1 py-2.5 rounded-lg border border-bronze-light text-taupe hover:text-ink text-sm font-medium transition"
-          >
+          <button type="button" id="cancel-edit-modal-btn" class="flex-1 py-2.5 rounded-lg border border-bronze-light text-taupe hover:text-ink text-sm font-medium transition">
             Չեղարկել
           </button>
-          <button
-            type="submit"
-            class="flex-1 py-2.5 rounded-lg bg-pomegranate hover:bg-pomegranate-dark text-cream font-serifArm font-semibold text-sm transition"
-          >
+          <button type="submit" class="flex-1 py-2.5 rounded-lg bg-pomegranate hover:bg-pomegranate-dark text-cream font-serifArm font-semibold text-sm transition">
             Պահպանել
           </button>
         </div>
@@ -426,15 +478,9 @@
         <div>
           <h3 id="detail-student-name" class="font-serifArm text-xl font-bold text-pomegranate"></h3>
           <p id="detail-student-meta" class="text-sm text-taupe mt-0.5"></p>
+          <p id="detail-student-note" class="text-xs text-sage mt-1 italic hidden"></p>
         </div>
-        <button
-          type="button"
-          id="close-detail-modal-btn"
-          class="text-taupe hover:text-ink text-xl font-bold px-2"
-          aria-label="Փակել"
-        >
-          &times;
-        </button>
+        <button type="button" id="close-detail-modal-btn" class="text-taupe hover:text-ink text-xl font-bold px-2" aria-label="Փակել">&times;</button>
       </div>
       <div id="detail-answers-list" class="space-y-3 overflow-y-auto pr-2 flex-grow"></div>
     </div>
@@ -446,14 +492,17 @@
       getFirestore,
       collection,
       addDoc,
+      setDoc,
       deleteDoc,
       updateDoc,
+      deleteField,
       doc,
       onSnapshot,
       serverTimestamp,
     } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
     const ADMIN_PASSWORD = 'vanadzor2027';
+    const ATTEMPT_KEY = 'gharakilisa_quiz_taken_v1';
 
     const firebaseConfig = {
       apiKey: 'AIzaSyCXIG7ZliKW0cSbb-PFD-HcVxC-EKST_pA',
@@ -578,6 +627,12 @@
       },
     ];
 
+    let quizSettings = {
+      isOpen: true,
+      shuffle: true,
+      oneAttempt: false,
+    };
+
     function shuffle(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
@@ -617,8 +672,11 @@
     const adminScreen = document.getElementById('admin-screen');
 
     const startForm = document.getElementById('start-form');
+    const startSubmitBtn = document.getElementById('start-submit-btn');
     const studentNameInput = document.getElementById('student-name');
     const nameError = document.getElementById('name-error');
+    const quizClosedBanner = document.getElementById('quiz-closed-banner');
+    const alreadyTakenBanner = document.getElementById('already-taken-banner');
 
     const questionCounter = document.getElementById('question-counter');
     const quizStudentDisplay = document.getElementById('quiz-student-display');
@@ -647,24 +705,88 @@
     const adminAuthError = document.getElementById('admin-auth-error');
     const cancelAdminModalBtn = document.getElementById('cancel-admin-modal-btn');
     const closeAdminBtn = document.getElementById('close-admin-btn');
+
+    const openAddModalBtn = document.getElementById('open-add-modal-btn');
+    const resetRanksBtn = document.getElementById('reset-ranks-btn');
     const exportCsvBtn = document.getElementById('export-csv-btn');
+    const deleteAllBtn = document.getElementById('delete-all-btn');
+
+    const settingIsOpen = document.getElementById('setting-is-open');
+    const settingShuffle = document.getElementById('setting-shuffle');
+    const settingOneAttempt = document.getElementById('setting-one-attempt');
+    const settingsSavedMsg = document.getElementById('settings-saved-msg');
+
+    const adminSearchInput = document.getElementById('admin-search-input');
+    const adminFilterSelect = document.getElementById('admin-filter-select');
     const adminTableBody = document.getElementById('admin-table-body');
     const statTotal = document.getElementById('stat-total');
     const statAvg = document.getElementById('stat-avg');
     const statMax = document.getElementById('stat-max');
+    const statPass = document.getElementById('stat-pass');
 
     const editModal = document.getElementById('edit-modal');
-    const editStudentNameLabel = document.getElementById('edit-student-name-label');
+    const editModalTitle = document.getElementById('edit-modal-title');
     const editResultForm = document.getElementById('edit-result-form');
+    const editNameInput = document.getElementById('edit-name-input');
     const editScoreInput = document.getElementById('edit-score-input');
     const editGradeInput = document.getElementById('edit-grade-input');
+    const editNoteInput = document.getElementById('edit-note-input');
     const cancelEditModalBtn = document.getElementById('cancel-edit-modal-btn');
 
     const detailModal = document.getElementById('detail-modal');
     const detailStudentName = document.getElementById('detail-student-name');
     const detailStudentMeta = document.getElementById('detail-student-meta');
+    const detailStudentNote = document.getElementById('detail-student-note');
     const detailAnswersList = document.getElementById('detail-answers-list');
     const closeDetailModalBtn = document.getElementById('close-detail-modal-btn');
+
+    // Sync settings from Firestore
+    if (db) {
+      onSnapshot(doc(db, 'quiz_settings', 'config'), (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          quizSettings = {
+            isOpen: data.isOpen !== false,
+            shuffle: data.shuffle !== false,
+            oneAttempt: data.oneAttempt === true,
+          };
+        }
+        applySettingsUI();
+      });
+    }
+
+    function applySettingsUI() {
+      settingIsOpen.checked = quizSettings.isOpen;
+      settingShuffle.checked = quizSettings.shuffle;
+      settingOneAttempt.checked = quizSettings.oneAttempt;
+
+      const blockedByAttempt = quizSettings.oneAttempt && localStorage.getItem(ATTEMPT_KEY) === 'true';
+      quizClosedBanner.classList.toggle('hidden', quizSettings.isOpen);
+      alreadyTakenBanner.classList.toggle('hidden', !blockedByAttempt || !quizSettings.isOpen);
+      startSubmitBtn.disabled = !quizSettings.isOpen || blockedByAttempt;
+      studentNameInput.disabled = !quizSettings.isOpen || blockedByAttempt;
+    }
+
+    async function saveSettings() {
+      quizSettings = {
+        isOpen: settingIsOpen.checked,
+        shuffle: settingShuffle.checked,
+        oneAttempt: settingOneAttempt.checked,
+      };
+      applySettingsUI();
+      if (!db) return;
+      try {
+        await setDoc(doc(db, 'quiz_settings', 'config'), quizSettings, { merge: true });
+        settingsSavedMsg.classList.remove('hidden');
+        setTimeout(() => settingsSavedMsg.classList.add('hidden'), 1500);
+      } catch (err) {
+        console.error('Settings save error:', err);
+      }
+    }
+
+    settingIsOpen.addEventListener('change', saveSettings);
+    settingShuffle.addEventListener('change', saveSettings);
+    settingOneAttempt.addEventListener('change', saveSettings);
 
     function showScreen(screen) {
       [welcomeScreen, quizScreen, resultScreen, adminScreen].forEach((el) => el.classList.add('hidden'));
@@ -676,10 +798,12 @@
     }
 
     function buildSessionQuestions() {
-      const indices = shuffle(QUESTIONS.map((_, i) => i));
+      const baseIndices = QUESTIONS.map((_, i) => i);
+      const indices = quizSettings.shuffle ? shuffle(baseIndices) : baseIndices;
       return indices.map((origIdx) => {
         const q = QUESTIONS[origIdx];
-        const optionOrder = shuffle(q.options.map((text, idx) => ({ text, origOptIndex: idx })));
+        const rawOpts = q.options.map((text, idx) => ({ text, origOptIndex: idx }));
+        const optionOrder = quizSettings.shuffle ? shuffle(rawOpts) : rawOpts;
         const correctShuffledIndex = optionOrder.findIndex((o) => o.origOptIndex === q.correct);
         return {
           origIndex: origIdx,
@@ -692,6 +816,8 @@
 
     startForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!quizSettings.isOpen) return;
+      if (quizSettings.oneAttempt && localStorage.getItem(ATTEMPT_KEY) === 'true') return;
       const val = studentNameInput.value.trim();
       if (!val) {
         nameError.classList.remove('hidden');
@@ -787,6 +913,11 @@
 
       const gradeOutOf10 = Math.round((score / QUESTIONS.length) * 10);
 
+      if (quizSettings.oneAttempt) {
+        localStorage.setItem(ATTEMPT_KEY, 'true');
+        applySettingsUI();
+      }
+
       resultStudentName.textContent = studentName;
       resultScore.textContent = `${score} / ${QUESTIONS.length}`;
       resultGrade.textContent = `${gradeOutOf10} / 10`;
@@ -829,8 +960,7 @@
       if (db) {
         saveStatus.textContent = 'Արդյունքը պահպանվում է...';
         try {
-          const resultsCol = collection(db, 'quiz_results');
-          const docRef = await addDoc(resultsCol, {
+          const docRef = await addDoc(collection(db, 'quiz_results'), {
             studentName,
             score,
             totalQuestions: QUESTIONS.length,
@@ -867,9 +997,7 @@
 
         sorted.forEach((r, idx) => {
           const isMe = r.id === currentDocId;
-          if (isMe) {
-            resultRank.textContent = `#${idx + 1}`;
-          }
+          if (isMe) resultRank.textContent = `#${idx + 1}`;
           const tr = document.createElement('tr');
           tr.className = isMe ? 'bg-pomegranate/10 font-semibold' : 'hover:bg-parchment/60';
           tr.innerHTML = `
@@ -894,6 +1022,7 @@
         studentLeaderboardUnsub = null;
       }
       studentNameInput.value = '';
+      applySettingsUI();
       showScreen(welcomeScreen);
     });
 
@@ -928,7 +1057,48 @@
         resultsUnsubscribe();
         resultsUnsubscribe = null;
       }
+      applySettingsUI();
       showScreen(welcomeScreen);
+    });
+
+    adminSearchInput.addEventListener('input', () => renderAdminTable(cachedResults));
+    adminFilterSelect.addEventListener('change', () => renderAdminTable(cachedResults));
+
+    openAddModalBtn.addEventListener('click', () => {
+      editingRowId = null;
+      editModalTitle.textContent = 'Ավելացնել մասնակից';
+      editNameInput.value = '';
+      editScoreInput.value = 0;
+      editGradeInput.value = 0;
+      editNoteInput.value = '';
+      editModal.classList.remove('hidden');
+      editModal.classList.add('flex');
+    });
+
+    resetRanksBtn.addEventListener('click', async () => {
+      if (!db || cachedResults.length === 0) return;
+      if (!confirm('Վերակայե՞լ բոլոր ձեռքով փոխված տեղերը (ավտոմատ ըստ միավորի)։')) return;
+      try {
+        await Promise.all(
+          cachedResults.map((r) =>
+            updateDoc(doc(db, 'quiz_results', r.id), { manualRank: deleteField() })
+          )
+        );
+      } catch (err) {
+        console.error('Reset ranks error:', err);
+      }
+    });
+
+    deleteAllBtn.addEventListener('click', async () => {
+      if (!db || cachedResults.length === 0) return;
+      if (!confirm(`Ջնջե՞լ ԲՈԼՈՐ ${cachedResults.length} արդյունքները։ Այս գործողությունը անդառնալի է։`)) return;
+      try {
+        await Promise.all(
+          cachedResults.map((r) => deleteDoc(doc(db, 'quiz_results', r.id)))
+        );
+      } catch (err) {
+        console.error('Delete all error:', err);
+      }
     });
 
     function subscribeToResults() {
@@ -983,33 +1153,60 @@
       }
     }
 
-    function renderAdminTable(rows) {
-      statTotal.textContent = rows.length;
-      if (rows.length === 0) {
+    function renderAdminTable(allRows) {
+      statTotal.textContent = allRows.length;
+      if (allRows.length === 0) {
         statAvg.textContent = '0 / 10';
         statMax.textContent = '0 / 10';
+        statPass.textContent = '0%';
+      } else {
+        const totalScore = allRows.reduce((sum, r) => sum + (Number(r.score) || 0), 0);
+        const passed = allRows.filter((r) => (Number(r.score) || 0) >= 5).length;
+        statAvg.textContent = `${(totalScore / allRows.length).toFixed(1)} / 10`;
+        statMax.textContent = `${Math.max(...allRows.map((r) => Number(r.score) || 0))} / 10`;
+        statPass.textContent = `${Math.round((passed / allRows.length) * 100)}%`;
+      }
+
+      const query = adminSearchInput.value.trim().toLowerCase();
+      const filter = adminFilterSelect.value;
+
+      const filtered = allRows
+        .map((r, globalIdx) => ({ row: r, globalIdx }))
+        .filter(({ row }) => {
+          if (query && !(row.studentName || '').toLowerCase().includes(query)) return false;
+          const s = Number(row.score) || 0;
+          if (filter === 'high' && s < 8) return false;
+          if (filter === 'mid' && (s < 5 || s > 7)) return false;
+          if (filter === 'low' && s > 4) return false;
+          return true;
+        });
+
+      adminTableBody.innerHTML = '';
+      if (filtered.length === 0) {
         adminTableBody.innerHTML =
-          '<tr><td colspan="6" class="py-8 text-center text-taupe">Դեռևս գրանցված արդյունքներ չկան։</td></tr>';
+          '<tr><td colspan="6" class="py-8 text-center text-taupe">Արդյունքներ չեն գտնվել։</td></tr>';
         return;
       }
 
-      const totalScore = rows.reduce((sum, r) => sum + (Number(r.score) || 0), 0);
-      statAvg.textContent = `${(totalScore / rows.length).toFixed(1)} / 10`;
-      statMax.textContent = `${Math.max(...rows.map((r) => Number(r.score) || 0))} / 10`;
+      const allowMove = !query && filter === 'all';
 
-      adminTableBody.innerHTML = '';
-      rows.forEach((row, idx) => {
+      filtered.forEach(({ row, globalIdx }) => {
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-parchment/60 transition';
         tr.innerHTML = `
           <td class="py-3 px-3 text-center whitespace-nowrap">
             <div class="inline-flex items-center gap-1">
-              <span class="font-serifArm font-bold text-pomegranate w-5">${idx + 1}</span>
-              <button type="button" data-action="up" class="px-1 text-taupe hover:text-pomegranate disabled:opacity-20" ${idx === 0 ? 'disabled' : ''}>▲</button>
-              <button type="button" data-action="down" class="px-1 text-taupe hover:text-pomegranate disabled:opacity-20" ${idx === rows.length - 1 ? 'disabled' : ''}>▼</button>
+              <span class="font-serifArm font-bold text-pomegranate w-5">${globalIdx + 1}</span>
+              ${allowMove ? `
+                <button type="button" data-action="up" class="px-1 text-taupe hover:text-pomegranate disabled:opacity-20" ${globalIdx === 0 ? 'disabled' : ''}>▲</button>
+                <button type="button" data-action="down" class="px-1 text-taupe hover:text-pomegranate disabled:opacity-20" ${globalIdx === allRows.length - 1 ? 'disabled' : ''}>▼</button>
+              ` : ''}
             </div>
           </td>
-          <td class="py-3 px-3 font-medium text-ink">${escapeHtml(row.studentName || 'Անանուն')}</td>
+          <td class="py-3 px-3">
+            <div class="font-medium text-ink">${escapeHtml(row.studentName || 'Անանուն')}</div>
+            ${row.note ? `<div class="text-xs text-sage italic mt-0.5">${escapeHtml(row.note)}</div>` : ''}
+          </td>
           <td class="py-3 px-3 text-taupe whitespace-nowrap">${formatDate(row.timestamp)}</td>
           <td class="py-3 px-3 text-center font-serifArm font-semibold text-ink">${row.score ?? 0} / ${row.totalQuestions ?? 10}</td>
           <td class="py-3 px-3 text-center">
@@ -1018,20 +1215,16 @@
             </span>
           </td>
           <td class="py-3 px-3 text-right whitespace-nowrap space-x-2">
-            <button type="button" data-action="edit" class="text-xs font-medium text-ink hover:text-pomegranate underline underline-offset-2">
-              Խմբագրել
-            </button>
-            <button type="button" data-action="detail" class="text-xs font-medium text-bronze hover:text-pomegranate underline underline-offset-2">
-              Մանրամասն
-            </button>
-            <button type="button" data-action="delete" class="text-xs font-medium text-pomegranate/70 hover:text-pomegranate">
-              Ջնջել
-            </button>
+            <button type="button" data-action="edit" class="text-xs font-medium text-ink hover:text-pomegranate underline underline-offset-2">Խմբագրել</button>
+            <button type="button" data-action="detail" class="text-xs font-medium text-bronze hover:text-pomegranate underline underline-offset-2">Մանրամասն</button>
+            <button type="button" data-action="delete" class="text-xs font-medium text-pomegranate/70 hover:text-pomegranate">Ջնջել</button>
           </td>
         `;
 
-        tr.querySelector('[data-action="up"]').addEventListener('click', () => swapRanks(idx, idx - 1));
-        tr.querySelector('[data-action="down"]').addEventListener('click', () => swapRanks(idx, idx + 1));
+        if (allowMove) {
+          tr.querySelector('[data-action="up"]').addEventListener('click', () => swapRanks(globalIdx, globalIdx - 1));
+          tr.querySelector('[data-action="down"]').addEventListener('click', () => swapRanks(globalIdx, globalIdx + 1));
+        }
         tr.querySelector('[data-action="edit"]').addEventListener('click', () => openEditModal(row));
         tr.querySelector('[data-action="detail"]').addEventListener('click', () => openDetailModal(row));
         tr.querySelector('[data-action="delete"]').addEventListener('click', async () => {
@@ -1049,9 +1242,11 @@
 
     function openEditModal(row) {
       editingRowId = row.id;
-      editStudentNameLabel.textContent = row.studentName || 'Անանուն';
+      editModalTitle.textContent = 'Խմբագրել արդյունքը';
+      editNameInput.value = row.studentName || '';
       editScoreInput.value = row.score ?? 0;
       editGradeInput.value = row.gradeOutOf10 ?? 0;
+      editNoteInput.value = row.note || '';
       editModal.classList.remove('hidden');
       editModal.classList.add('flex');
     }
@@ -1064,25 +1259,42 @@
 
     editResultForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!db || !editingRowId) return;
-      const newScore = Number(editScoreInput.value);
-      const newGrade = Number(editGradeInput.value);
+      if (!db) return;
+      const payload = {
+        studentName: editNameInput.value.trim() || 'Անանուն',
+        score: Number(editScoreInput.value),
+        gradeOutOf10: Number(editGradeInput.value),
+        note: editNoteInput.value.trim(),
+      };
       try {
-        await updateDoc(doc(db, 'quiz_results', editingRowId), {
-          score: newScore,
-          gradeOutOf10: newGrade,
-        });
+        if (editingRowId) {
+          await updateDoc(doc(db, 'quiz_results', editingRowId), payload);
+        } else {
+          await addDoc(collection(db, 'quiz_results'), {
+            ...payload,
+            totalQuestions: QUESTIONS.length,
+            timestamp: Date.now(),
+            createdAt: serverTimestamp(),
+            answers: [],
+          });
+        }
         editModal.classList.add('hidden');
         editModal.classList.remove('flex');
         editingRowId = null;
       } catch (err) {
-        console.error('Update error:', err);
+        console.error('Save error:', err);
       }
     });
 
     function openDetailModal(row) {
       detailStudentName.textContent = row.studentName || 'Անանուն';
-      detailStudentMeta.textContent = `${formatDate(row.timestamp)} • ${row.score}/${row.totalQuestions} (${row.gradeOutOf10}/10)`;
+      detailStudentMeta.textContent = `${formatDate(row.timestamp)} • ${row.score}/${row.totalQuestions ?? 10} (${row.gradeOutOf10}/10)`;
+      if (row.note) {
+        detailStudentNote.textContent = `Նշում՝ ${row.note}`;
+        detailStudentNote.classList.remove('hidden');
+      } else {
+        detailStudentNote.classList.add('hidden');
+      }
       detailAnswersList.innerHTML = '';
 
       const answers = Array.isArray(row.answers) ? row.answers : [];
@@ -1105,11 +1317,7 @@
           div.innerHTML = `
             <div class="font-serifArm font-semibold text-ink mb-1">${idx + 1}. ${escapeHtml(q.question)}</div>
             <div class="${isCorrect ? 'text-sage' : 'text-pomegranate'}">Պատասխան՝ ${escapeHtml(selectedText)}</div>
-            ${
-              !isCorrect
-                ? `<div class="text-sage mt-0.5">Ճիշտ՝ ${escapeHtml(q.options[q.correct])}</div>`
-                : ''
-            }
+            ${!isCorrect ? `<div class="text-sage mt-0.5">Ճիշտ՝ ${escapeHtml(q.options[q.correct])}</div>` : ''}
           `;
           detailAnswersList.appendChild(div);
         });
@@ -1126,7 +1334,7 @@
 
     exportCsvBtn.addEventListener('click', () => {
       if (cachedResults.length === 0) return;
-      const headers = ['Տեղ', 'Անուն Ազգանուն', 'Ամսաթիվ', 'Ճիշտ պատասխաններ', 'Ընդհանուր հարցեր', 'Գնահատական (10-ից)'];
+      const headers = ['Տեղ', 'Անուն Ազգանուն', 'Ամսաթիվ', 'Ճիշտ պատասխաններ', 'Ընդհանուր հարցեր', 'Գնահատական (10-ից)', 'Նշում'];
       const csvRows = [
         headers.join(','),
         ...cachedResults.map((r, idx) => [
@@ -1136,6 +1344,7 @@
           r.score ?? 0,
           r.totalQuestions ?? 10,
           r.gradeOutOf10 ?? 0,
+          `"${(r.note || '').replace(/"/g, '""')}"`,
         ].join(',')),
       ];
       const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
